@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="uz" translate="no"><head><meta name="google" content="notranslate"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title translate="no">Taklifnoma Umidjon va Dildoraxon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -363,4 +363,35 @@ body.locked { overflow: hidden; height: 100%; }
 })();
 </script>
 
+
+<button id="lang" type="button" translate="no" style="position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:30px;z-index:102;border:1px solid #b59a6a;background:#faf7f2;color:#2a201b;border-radius:20px;padding:6px 14px;font:500 13px Jost,Arial,sans-serif;cursor:pointer">RU</button>
+<script>
+(function () {
+  var T = [
+    ['.stage .top','Приглашение'], ['.e-card .a:first-child','Свадьба'], ['.e-card .s:nth-child(2)','Умиджон'], ['.e-card .a:nth-child(3)','и'], ['.e-card .s:nth-child(4)','Дильдорахон'],
+    ['.stage .to','Уважаемый гость, приглашение для вас'], ['.stage .hint','Нажмите, чтобы открыть'],
+    ['.names-card .eyebrow:first-child','Приглашение'], ['.names-card .nm:nth-child(2)','Умиджон'], ['.names-card .amp','и'], ['.names-card .nm:nth-child(4)','Дильдорахон'], ['.names-card .eyebrow:last-child','Свадьба'],
+    ['.invite .eyebrow','Уважаемый гость'], ['.invite h2','Приглашаем вас на свадьбу!<br>Умиджон и Дильдорахон'], ['.invite .body','Ваше участие в этот счастливый день — большая честь и радость для нас.'],
+    ['.ayat .uz','«И Мы сотворили вас парами».'], ['.ayat .eyebrow','Сура «Ан-Наба» · 78:8'],
+    ['.cal > .eyebrow:first-child','Дата свадьбы'], ['.cal .month','Декабрь 2026'], ['.cal .wd','20 декабря, воскресенье'], ['.cal > .eyebrow[style]','До свадьбы осталось'],
+    ['#cal .dow',['Пн','Вт','Ср','Чт','Пт','Сб','Вс']], ['#count span',['дней','часов','минут','секунд']],
+    ['.place .eyebrow','Адрес'], ['.place .name','Ресторан «Файз»'], ['.actions > a.btn','Добавить в календарь'],
+    ['.closing .eyebrow','Участники свадьбы'], ['.closing .fam','Семья Равшановых']
+  ];
+  var saved = [];
+  T.forEach(function (t) {
+    document.querySelectorAll(t[0]).forEach(function (el, i) {
+      saved.push({ el: el, uz: el.innerHTML, ru: Array.isArray(t[1]) ? t[1][i] : t[1] });
+    });
+  });
+  var btn = document.getElementById('lang'), cur = 'uz';
+  function set(l) {
+    cur = l; document.documentElement.lang = l;
+    saved.forEach(function (x) { x.el.innerHTML = x[l]; });
+    btn.textContent = l === 'ru' ? 'UZ' : 'RU';
+  }
+  btn.addEventListener('click', function () { set(cur === 'uz' ? 'ru' : 'uz'); });
+  if (/^ru/i.test(navigator.language || '')) set('ru');
+})();
+</script>
 </body></html>
